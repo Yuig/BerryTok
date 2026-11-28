@@ -7,7 +7,7 @@ import me.yokkkoso.tiktokkk.Prefs;
 
 public final class PrefCatalog {
     public static final String REGION_CAT = "Region";
-    public static final String MISC_CAT = "Misc";
+    public static final String MISC_CAT = "Ягодный дизайн BerryTok";
     public static final String STATUS_CAT = "Hook status";
     public static final String[][] CATEGORIES = {
             {"Confirmations", "🔒", "Like / follow / comment prompts"},
@@ -17,7 +17,7 @@ public final class PrefCatalog {
             {"Downloads", "⬇️", "Watermark, quality"},
             {"Tab Bar", "📌", "Plus button, labels, badges"},
             {REGION_CAT, "🌍", "Spoof country / SIM"},
-            {MISC_CAT, "🎨", "Accent, import / export / reset"},
+            {MISC_CAT, "🎨", "Ежевичные кнопки, парящий таббар"},
             {"Advanced", "⚙️", "Hook status, debug options"},
     };
 
@@ -51,7 +51,9 @@ public final class PrefCatalog {
                         Prefs.ALLOW_ALL_DOWNLOADS}});
         GROUPS.put("Tab Bar", new String[][]{
                 {"", Prefs.HIDE_PLUS_BUTTON, Prefs.HIDE_TAB_LABELS,
-                        Prefs.HIDE_FRIENDS_BADGE, Prefs.HIDE_INBOX_BADGE}});
+                        Prefs.HIDE_FRIENDS_BADGE, Prefs.HIDE_INBOX_BADGE, "berry_floating_tabbar"}});
+        GROUPS.put(MISC_CAT, new String[][]{
+                {"Кастомизация", "berry_accent_color", "berry_chat_style"}});
         GROUPS.put("Advanced", new String[][]{
                 {"", Prefs.DEBUG_CLICKS, Prefs.AB_LOG, Prefs.AB_OVERRIDES}});
 
@@ -102,6 +104,11 @@ public final class PrefCatalog {
         LABELS.put(Prefs.HIDE_AI_ASSISTANT, "Remove TikTok AI button");
         LABELS.put(Prefs.SANITIZE_LINKS, "Sanitize shared links");
         LABELS.put(Prefs.DEBUG_CLICKS, "Debug: log click targets");
+        
+        // Новые ягодные настройки BerryTok
+        LABELS.put("berry_floating_tabbar", "Парящая круглая панель (Berry)");
+        LABELS.put("berry_accent_color", "Включить цвет Ежевики для кнопок");
+        LABELS.put("berry_chat_style", "Неоновые пузыри сообщений (Lil Uzi)");
 
         DESCS.put(Prefs.CONFIRM_LIKE, "Ask before liking a video");
         DESCS.put(Prefs.CONFIRM_FOLLOW, "Ask before following an account");
@@ -150,6 +157,11 @@ public final class PrefCatalog {
         DESCS.put(Prefs.HIDE_AI_ASSISTANT, "Hide the Tako AI button in the feed");
         DESCS.put(Prefs.SANITIZE_LINKS, "Strip tracking params from shared links");
         DESCS.put(Prefs.DEBUG_CLICKS, "Log tapped view ids for debugging");
+        
+        // Описание ягодных функций
+        DESCS.put("berry_floating_tabbar", "Превращает нижнюю панель навигации в стильный парящий остров со скруглениями");
+        DESCS.put("berry_accent_color", "Окрашивает лайки, кнопки подписок и важные элементы в сочный ежевичный неон");
+        DESCS.put("berry_chat_style", "Стилизует чаты личных сообщений в неоновые капсулы в стиле Lil Uzi Vert");
     }
 
     private PrefCatalog() {}
