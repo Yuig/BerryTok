@@ -5,8 +5,12 @@ import me.yokkkoso.tiktokkk.Prefs;
 import me.yokkkoso.tiktokkk.TikToKKK;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayDeque;
@@ -39,12 +43,43 @@ public final class TabBar {
         boolean labels = Prefs.is(Prefs.HIDE_TAB_LABELS);
         boolean friendsB = Prefs.is(Prefs.HIDE_FRIENDS_BADGE);
         boolean inboxB = Prefs.is(Prefs.HIDE_INBOX_BADGE);
-        if (!labels && !friendsB && !inboxB) return;
+        boolean isBerryTab = Prefs.is("berry_floating_tabbar"); // Наша ягодная опция
+
         try {
             View decor = a.getWindow().getDecorView();
             if (!(decor instanceof ViewGroup)) return;
             ViewGroup bar = findTabBar((ViewGroup) decor);
             if (bar == null) return;
+
+            // СТЕКЛЯННЫЙ ПАРЯЩИЙ ЭФФЕКТ (BERRY-ДИЗАЙН)
+            if (isBerryTab) {
+                a.runOnUiThread(() -> {
+                    try {
+                        // 1. Создаем красивый скругленный полупрозрачный фон с ежевичной обводкой
+                        GradientDrawable glassBg = new GradientDrawable();
+                        glassBg.setColor(Color.parseColor("#E60A0A0A")); // Глубокий черный 90% прозрачности
+                        glassBg.setCornerRadius(dp(a, 28)); // Сильное скругление углов
+                        glassBg.setStroke(dp(a, 2), Color.parseColor("#FFD81B60")); // Неоновый ежевичный кант (2dp)
+
+                        bar.setBackground(glassBg);
+
+                        // 2. Превращаем панель в парящий остров (задаем отступы от краев экрана)
+                        ViewGroup.LayoutParams lp = bar.getLayoutParams();
+                        if (lp instanceof ViewGroup.MarginLayoutParams) {
+                            ViewGroup.MarginLayoutParams marginLp = (ViewGroup.MarginLayoutParams) lp;
+                            int sideMargin = dp(a, 20); // Отступы по бокам
+                            int bottomMargin = dp(a, 16); // Отступ снизу, чтобы панель парила
+                            marginLp.setMargins(sideMargin, marginLp.topMargin, sideMargin, bottomMargin);
+                            bar.setLayoutParams(marginLp);
+                        }
+                        
+                        // Добавляем внутренние отступы кнопкам для красоты
+                        bar.setPadding(dp(a, 8), dp(a, 6), dp(a, 8), dp(a, 6));
+                    } catch (Throwable ignored) {}
+                });
+            }
+
+            // Обработка скрытия текста и значков
             for (int i = 0; i < bar.getChildCount(); i++) {
                 View tab = bar.getChildAt(i);
                 CharSequence dsc = tab.getContentDescription();
@@ -92,6 +127,10 @@ public final class TabBar {
                 processTab((ViewGroup) c, name, hideLabel, hideBadge);
             }
         }
+    }
+
+    private static int dp(Context c, int v) {
+        return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
     private TabBar() {}
