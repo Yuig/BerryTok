@@ -83,7 +83,8 @@ public final class SettingsEntry {
     private static TextView row(Context c, int color) {
         TextView row = new TextView(c);
         row.setTag(TAG);
-        row.setText("⚙️  tiktokkk - Mod settings");
+        // Заменяем имя мода на BerryTok
+        row.setText("⚙️  BerryTok - Настройки мода");
         row.setTextColor(color == Integer.MIN_VALUE ? resolvePrimaryText(c) : color);
         row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         int h = dp(c, 14), s = dp(c, 24);
