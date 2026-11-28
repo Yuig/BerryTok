@@ -38,8 +38,9 @@ public final class Widgets {
         LinearLayout g = new LinearLayout(a);
         g.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Theme.GROUP);
-        bg.setCornerRadius(Theme.dp(a, 16));
+        bg.setColor(Theme.CARD); // Подключаем наш глубокий AMOLED цвет фона карточек
+        bg.setCornerRadius(Theme.dp(a, 20)); // Делаем углы карточек более скругленными и мягкими
+        bg.setStroke(Theme.dp(a, 1), 0x1AFFFFFF); // Добавляем легкую стильную неоновую окантовку
         g.setBackground(bg);
         return g;
     }
@@ -215,9 +216,14 @@ public final class Widgets {
         b.setAllCaps(false);
         b.setTextColor(filled ? Color.WHITE : Theme.ACCENT);
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(Theme.dp(a, 12));
-        if (filled) bg.setColor(Theme.ACCENT);
-        else { bg.setColor(0x00000000); bg.setStroke(Theme.dp(a, 1), Theme.ACCENT); }
+        // Делаем кнопки закругленными под ягодный стиль (20dp вместо 12dp)
+        bg.setCornerRadius(Theme.dp(a, 20)); 
+        if (filled) {
+            bg.setColor(Theme.ACCENT); // Зальет кнопку сочным цветом ежевики
+        } else { 
+            bg.setColor(0x00000000); 
+            bg.setStroke(Theme.dp(a, 2), Theme.ACCENT); // Сделает красивый неоновый контур
+        }
         b.setBackground(bg);
         b.setMaxLines(1);
         b.setMinHeight(0);
