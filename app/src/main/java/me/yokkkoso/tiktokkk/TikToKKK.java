@@ -27,7 +27,7 @@ import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 public class TikToKKK implements IXposedHookLoadPackage {
-    private static final String TAG = "TikToKKK";
+    private static final String TAG = "BerryTok"; // Меняем имя лога на BerryTok
     private static final String TARGET = "com.zhiliaoapp.musically";
     private static final String TARGET_TRILL = "com.ss.android.ugc.trill";
     static final java.util.List<String> TESTED_VERSIONS =
@@ -202,7 +202,7 @@ public class TikToKKK implements IXposedHookLoadPackage {
         }
     }
 
-    private void collectDown(View v, java.util.List<String> out, int depth) {
+       private void collectDown(View v, java.util.List<String> out, int depth) {
         if (v == null || depth < 0) return;
         if (v instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) v;
@@ -328,7 +328,8 @@ public class TikToKKK implements IXposedHookLoadPackage {
     static boolean isOwnUi(View v) {
         for (int i = 0; i < 30 && v != null; i++) {
             Object tag = v.getTag();
-            if (tag instanceof String && ((String) tag).startsWith("kkk")) return true;
+            // Меняем kkk-тег на berry для совместимости с вашим новым UI
+            if (tag instanceof String && ((String) tag).startsWith("berry")) return true;
             android.view.ViewParent p = v.getParent();
             v = (p instanceof View) ? (View) p : null;
         }
